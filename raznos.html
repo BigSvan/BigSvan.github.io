@@ -646,7 +646,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  const stage=window.__raznosStage;
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const setErr=e=>{if(window.__raznosBootDone)return;by('bootLabel').textContent='ЗАГРУЗКА ПРЕРВАНА';stage(e.message+' — попробуйте ещё раз.');window.__raznosAddRetry(root)};
- const url=(name,i)=>name+'?v=13.1'+(i?'&retry='+i:'');
+ const url=(name,i)=>name+'?v=14.0'+(i?'&retry='+i:'');
  async function loadScript(name,label,optional=false){
   for(let i=0;i<2;i++){
    try{await new Promise((resolve,reject)=>{
@@ -671,7 +671,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const bytes=Promise.all(parts.map(getPart)).then(b=>{let out=new Uint8Array(b.reduce((a,x)=>a+x.length,0)),o=0;for(let x of b){out.set(x,o);o+=x.length}window.__raznosPhysicsBytes=out.buffer});
   await Promise.all([loadScript('raznos13-three.js','графический модуль'),loadScript('raznos13-physics.js','физический модуль'),bytes]);
   stage('Запуск игры…');
-  await loadScript('raznos13-game.js','игра');
+  await loadScript('raznos14-game.js','игра');
   if(!window.__raznosBootDone){setTimeout(()=>{if(!window.__raznosBootDone){stage('Запуск занимает дольше обычного. Если прогресс не идёт, нажмите «Повторить загрузку».');window.__raznosAddRetry(root)}},18000)}
   const previewWait=setInterval(()=>{if(window.__raznosBootDone){clearInterval(previewWait);if(root.hidden)loadScript('raznos13-previews.js','превью',true).catch(()=>{})}},200);
  }
