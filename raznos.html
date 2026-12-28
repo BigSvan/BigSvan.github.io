@@ -157,7 +157,13 @@ body.touch-mode #prompt{bottom:37%;font-size:.8rem;max-width:65vw}
 
 @media (orientation:portrait) and (pointer:coarse){#touchTop{top:100px}#touchActions{grid-template-columns:repeat(3,62px)}#touchActions button{font-size:10px;padding:4px 3px}}
 
-.brand{position:relative}.dev-credit{position:absolute;top:102%;left:28%;padding:.28rem .65rem;border:1px solid #ffffff3a;background:#192330b8;color:#e3e7ed;border-radius:20px;font:800 .64rem Man,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}#dialog .roomnote{font-size:.92rem;color:#c1ced5;line-height:1.55}#dialog .roominput .rowbtn{flex-shrink:0}#dialog #shareurl{font-family:monospace;font-size:.95rem}#dialog .inv #shareurl{margin:0}</style></head>
+.brand{position:relative}.dev-credit{position:absolute;top:102%;left:28%;padding:.28rem .65rem;border:1px solid #ffffff3a;background:#192330b8;color:#e3e7ed;border-radius:20px;font:800 .64rem Man,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+#modes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#modes button{min-width:0;font-size:.81rem;padding:.54rem .38rem;white-space:normal;line-height:1.15}body.touch-mode #modes{grid-template-columns:repeat(3,minmax(0,1fr))}body.touch-mode #modes button{font-size:.68rem;padding:.35rem .2rem}
+
+@media (max-aspect-ratio:4/5){.actions{top:48%;max-height:62vh;overflow-y:auto;gap:.45rem}.actions>button{flex-shrink:0;height:6vh}#modes{flex-shrink:0;margin-bottom:.3rem}}@media (max-height:450px) and (orientation:landscape){.actions{top:52%;max-height:78vh;overflow-y:auto;gap:.3rem}.actions>button{flex-shrink:0;height:7vh}#modes{flex-shrink:0;margin-bottom:.15rem}}
+
+#touchMachine{position:absolute;right:13px;top:24%;display:grid;grid-template-columns:repeat(3,43px);gap:5px;pointer-events:auto}#touchMachine button{font-size:1.2rem;min-height:37px}body.touch-mode #touchActions [data-touch=radio]{background:#304b56bb}@media(orientation:portrait){#touchMachine{top:29%;right:12px}}
+#dialog .roomnote{font-size:.92rem;color:#c1ced5;line-height:1.55}#dialog .roominput .rowbtn{flex-shrink:0}#dialog #shareurl{font-family:monospace;font-size:.95rem}#dialog .inv #shareurl{margin:0}</style></head>
 <body>
 <canvas id="game"></canvas>
 <main id="menu">
@@ -169,7 +175,7 @@ body.touch-mode #prompt{bottom:37%;font-size:.8rem;max-width:65vw}
   <nav id="modes"></nav>
   <button class="primary" data-act="start"><span data-icon="play"></span>ИГРАТЬ<span class="tail" data-icon="chevs"></span></button>
   <button data-act="coop" id="coopButton"><span data-icon="team"></span>Играть вдвоём<small>2P</small></button>
-  <button data-act="maps"><span data-icon="map"></span>Карты<small>33</small></button>
+  <button data-act="maps"><span data-icon="map"></span>Карты<small>36</small></button>
   <button data-act="tools"><span data-icon="target"></span>Арсенал<small>18</small></button>
   <button data-act="garage"><span data-icon="car"></span>Гараж<small>30</small></button>
  </section>
@@ -646,7 +652,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  const stage=window.__raznosStage;
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const setErr=e=>{if(window.__raznosBootDone)return;by('bootLabel').textContent='ЗАГРУЗКА ПРЕРВАНА';stage(e.message+' — попробуйте ещё раз.');window.__raznosAddRetry(root)};
- const url=(name,i)=>name+'?v=15.0'+(i?'&retry='+i:'');
+ const url=(name,i)=>name+'?v=16.0'+(i?'&retry='+i:'');
  async function loadScript(name,label,optional=false){
   for(let i=0;i<2;i++){
    try{await new Promise((resolve,reject)=>{
@@ -671,9 +677,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const bytes=Promise.all(parts.map(getPart)).then(b=>{let out=new Uint8Array(b.reduce((a,x)=>a+x.length,0)),o=0;for(let x of b){out.set(x,o);o+=x.length}window.__raznosPhysicsBytes=out.buffer});
   await Promise.all([loadScript('raznos13-three.js','графический модуль'),loadScript('raznos13-physics.js','физический модуль'),bytes]);
   stage('Запуск игры…');
-  await loadScript('raznos15-game.js','игра');
+  await loadScript('raznos16-game.js','игра');
   if(!window.__raznosBootDone){setTimeout(()=>{if(!window.__raznosBootDone){stage('Запуск занимает дольше обычного. Если прогресс не идёт, нажмите «Повторить загрузку».');window.__raznosAddRetry(root)}},18000)}
-  const previewWait=setInterval(()=>{if(window.__raznosBootDone){clearInterval(previewWait);if(root.hidden)loadScript('raznos15-previews.js','превью',true).catch(()=>{})}},200);
+  const previewWait=setInterval(()=>{if(window.__raznosBootDone){clearInterval(previewWait);if(root.hidden)loadScript('raznos16-previews.js','превью',true).catch(()=>{})}},200);
  }
  start().catch(setErr);
  window.addEventListener('error',e=>{if(!window.__raznosBootDone&&e.error)setErr(new Error(e.message||'Ошибка запуска'))});
