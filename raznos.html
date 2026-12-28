@@ -156,21 +156,22 @@ body.touch-mode #prompt{bottom:37%;font-size:.8rem;max-width:65vw}
 @media(max-aspect-ratio:4/5){.actions{width:89vw;top:55%}#location{bottom:10vh}.brand span{font-size:9vw}.utils{gap:.3rem}.help{bottom:3vh}.brand svg{display:none}#menu{background:linear-gradient(90deg,#0b161fbb,#0b161f44),linear-gradient(0deg,#10171edd,transparent)}header{top:4%}.actions>button{height:6vh}#goal{max-width:45vw}}
 
 @media (orientation:portrait) and (pointer:coarse){#touchTop{top:100px}#touchActions{grid-template-columns:repeat(3,62px)}#touchActions button{font-size:10px;padding:4px 3px}}
-#dialog .roomnote{font-size:.92rem;color:#c1ced5;line-height:1.55}#dialog .roominput .rowbtn{flex-shrink:0}#dialog #shareurl{font-family:monospace;font-size:.95rem}#dialog .inv #shareurl{margin:0}</style></head>
+
+.brand{position:relative}.dev-credit{position:absolute;top:102%;left:28%;padding:.28rem .65rem;border:1px solid #ffffff3a;background:#192330b8;color:#e3e7ed;border-radius:20px;font:800 .64rem Man,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}#dialog .roomnote{font-size:.92rem;color:#c1ced5;line-height:1.55}#dialog .roominput .rowbtn{flex-shrink:0}#dialog #shareurl{font-family:monospace;font-size:.95rem}#dialog .inv #shareurl{margin:0}</style></head>
 <body>
 <canvas id="game"></canvas>
 <main id="menu">
  <header><div class="brand">
  <svg viewBox="0 0 102 96"><g fill="currentColor"><path d="M7 25 46 5l39 20-39 20zm0 6 36 19v41L7 71zm42 19 36-19v17L66 59v23l-17 9z"/><path d="M70 62 87 52v19l-17 9z" transform="translate(4 4)"/><path d="m75 11 10-5 10 5-10 5zm0 3 9 5v10l-9-5zm12 5 9-5v10l-9 5z" transform="translate(1 -5) scale(1.02)"/><path d="M92 39l7-3v7l-7 4zm-2 42 7-4v7l-7 4z"/></g></svg>
- <span>РАЗНОС</span></div>
+ <span>РАЗНОС</span><small class="dev-credit">by BigSvan</small></div>
  <div class="utils"><button data-act="sound" title="Звук"></button><button data-act="settings" title="Настройки" data-icon="settings"></button><button data-act="full" title="Полный экран" data-icon="full"></button></div></header>
  <section class="actions">
   <nav id="modes"></nav>
   <button class="primary" data-act="start"><span data-icon="play"></span>ИГРАТЬ<span class="tail" data-icon="chevs"></span></button>
   <button data-act="coop" id="coopButton"><span data-icon="team"></span>Играть вдвоём<small>2P</small></button>
-  <button data-act="maps"><span data-icon="map"></span>Карты<small>30</small></button>
-  <button data-act="tools"><span data-icon="target"></span>Арсенал<small>16</small></button>
-  <button data-act="garage"><span data-icon="car"></span>Гараж<small>22</small></button>
+  <button data-act="maps"><span data-icon="map"></span>Карты<small>33</small></button>
+  <button data-act="tools"><span data-icon="target"></span>Арсенал<small>18</small></button>
+  <button data-act="garage"><span data-icon="car"></span>Гараж<small>30</small></button>
  </section>
  <div class="help"><button data-act="help" data-icon="keys">Управление</button></div>
  <section id="location"><div><div class="locno"><span data-icon="pin"></span><span id="mapno"></span></div><div id="mapname"></div></div><button data-act="prev" data-icon="left" title="Предыдущая карта"></button><button data-act="next" data-icon="right" title="Следующая карта"></button></section>
@@ -631,7 +632,6 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -->
-
 <script>
 (()=>{
  const by=id=>document.getElementById(id);
@@ -646,7 +646,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  const stage=window.__raznosStage;
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const setErr=e=>{if(window.__raznosBootDone)return;by('bootLabel').textContent='ЗАГРУЗКА ПРЕРВАНА';stage(e.message+' — попробуйте ещё раз.');window.__raznosAddRetry(root)};
- const url=(name,i)=>name+'?v=14.0'+(i?'&retry='+i:'');
+ const url=(name,i)=>name+'?v=15.0'+(i?'&retry='+i:'');
  async function loadScript(name,label,optional=false){
   for(let i=0;i<2;i++){
    try{await new Promise((resolve,reject)=>{
@@ -671,13 +671,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const bytes=Promise.all(parts.map(getPart)).then(b=>{let out=new Uint8Array(b.reduce((a,x)=>a+x.length,0)),o=0;for(let x of b){out.set(x,o);o+=x.length}window.__raznosPhysicsBytes=out.buffer});
   await Promise.all([loadScript('raznos13-three.js','графический модуль'),loadScript('raznos13-physics.js','физический модуль'),bytes]);
   stage('Запуск игры…');
-  await loadScript('raznos14-game.js','игра');
+  await loadScript('raznos15-game.js','игра');
   if(!window.__raznosBootDone){setTimeout(()=>{if(!window.__raznosBootDone){stage('Запуск занимает дольше обычного. Если прогресс не идёт, нажмите «Повторить загрузку».');window.__raznosAddRetry(root)}},18000)}
-  const previewWait=setInterval(()=>{if(window.__raznosBootDone){clearInterval(previewWait);if(root.hidden)loadScript('raznos13-previews.js','превью',true).catch(()=>{})}},200);
+  const previewWait=setInterval(()=>{if(window.__raznosBootDone){clearInterval(previewWait);if(root.hidden)loadScript('raznos15-previews.js','превью',true).catch(()=>{})}},200);
  }
  start().catch(setErr);
  window.addEventListener('error',e=>{if(!window.__raznosBootDone&&e.error)setErr(new Error(e.message||'Ошибка запуска'))});
 })();
 </script>
-
 </body></html>
